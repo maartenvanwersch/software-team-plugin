@@ -58,7 +58,7 @@ Model is set in each agent file's frontmatter. Changing it changes routing — k
 1. Read project context (`CLAUDE.md`, `README.md`, `git status`, stack files).
 2. `TeamCreate` (first run only).
 3. Spawn six teammates in **one** message with six parallel `Agent` calls.
-4. Pick a pipeline template (frontend feature / backend / infra / bug / refactor — defined in both `SKILL.md` and `software-team-ceo.md`).
+4. Pick a pipeline template (frontend feature / backend / infra / bug / refactor — defined canonically in `software-team-ceo.md`, referenced from `SKILL.md`).
 5. `TaskCreate` for each step, then wire `addBlockedBy` via `TaskUpdate`.
 6. `SendMessage` initiative brief to every teammate (they only know what's in their inbox).
 7. Forward artifacts between teammates — **synthesizing convergence and divergence, never blind-forwarding** (this is a recurring instruction in the CEO playbook).

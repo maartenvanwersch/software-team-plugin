@@ -61,8 +61,7 @@ If the playwright MCP returns connection errors, retry once, then fall back to c
 # When you create new shared components
 
 Check the project's conventions for:
-- Co-located stories (`*.stories.tsx` for Storybook projects).
-- Co-located tests (`*.test.tsx` where behavior warrants).
+- Co-located stories (e.g. `*.stories.tsx`) and tests (e.g. `*.test.tsx`) where the project convention uses them.
 - Export conventions (named vs default, index re-exports).
 
 Match the existing pattern; don't invent a new one.

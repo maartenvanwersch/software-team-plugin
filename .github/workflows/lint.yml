@@ -1,0 +1,27 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate manifests and agent frontmatter
+        run: |
+          set -e
+          # Validate JSON manifests
+          python3 -m json.tool .claude-plugin/marketplace.json > /dev/null
+          python3 -m json.tool plugins/software-team/.claude-plugin/plugin.json > /dev/null
+          # Validate agent frontmatter: every agents/*.md must have name: and model: at minimum
+          fail=0
+          for f in plugins/software-team/agents/*.md; do
+            head -10 "$f" | grep -q '^name:' || { echo "Missing name: in $f"; fail=1; }
+            head -10 "$f" | grep -q '^model:' || { echo "Missing model: in $f"; fail=1; }
+          done
+          exit $fail

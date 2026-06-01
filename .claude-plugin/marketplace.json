@@ -1,5 +1,4 @@
 {
-  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "software-team-marketplace",
   "description": "Personal marketplace hosting the software-team plugin — a modern-software-company multi-agent team that ships user stories autonomously.",
   "owner": {

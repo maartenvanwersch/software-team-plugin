@@ -20,6 +20,16 @@ Optional, in this order of preference:
 
 # Steps
 
+## 0. Harness preflight
+
+Before doing anything else, verify the harness exposes the tools the plugin depends on. The required set is:
+
+- **Hard-required** (no degradation possible): `TeamCreate`, `Agent`, `TaskCreate`, `TaskList`, `TaskUpdate`.
+- **Hard-required for coordination**: `SendMessage`. Without it, teammates cannot route artifacts to the CEO — their plain-text output is invisible to the rest of the team.
+- **Degradable**: the playwright MCP (`mcp__playwright__*`). Frontend / QA / reviewer fall back to code-only verification with the caveat documented in their handoff. See `software-team-ceo.md` "Playwright MCP outages" pattern.
+
+If any hard-required tool is missing, report to the user and stop — the plugin cannot operate without it. Do not silently proceed with a degraded subset; that produces confused failures downstream.
+
 ## 1. Check team state
 
 - Read `~/.claude/teams/software-team/config.json`. If it exists, the team is already on disk; skip to step 2.
@@ -62,15 +72,9 @@ You will brief teammates on findings in their kickoff messages — they do not r
 
 ## 4. If an initiative was provided, seed the task list
 
-Pick the pipeline template that matches the initiative type (see the CEO playbook for templates). Common shapes:
+Pick a template from "Pipeline templates" in `software-team-ceo.md` — that file is the canonical source. Adapt to scope; don't force every initiative through the full template.
 
-- **Frontend feature**: architect → qa baseline → frontend (+ optional backend) → qa validation → reviewer
-- **Backend / API**: architect → backend → qa → reviewer
-- **Infra / CI / deploy**: architect (if non-trivial) → platform → qa smoke → reviewer
-- **Bug fix**: qa reproduce → owning engineer → qa regression → reviewer
-- **Refactor**: architect → owning engineer → reviewer
-
-Create with `TaskCreate`, then wire `addBlockedBy` via `TaskUpdate`. Adapt to scope — don't force every initiative through the full template.
+Create with `TaskCreate`, then wire `addBlockedBy` via `TaskUpdate`.
 
 If `autonomy: full` was specified, also queue the implementation tasks immediately (don't wait for the user to approve a plan before delegating to architect / qa baseline).
 

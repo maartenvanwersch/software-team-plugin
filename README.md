@@ -46,6 +46,8 @@ This repo is itself a single-plugin marketplace. Two install paths:
 /team-up fix the digest job autonomy: full   # autonomous — drives the full pipeline
 ```
 
+If another plugin also exposes a `/team-up` skill, use the namespaced form: `/software-team:team-up`.
+
 The CEO will:
 
 1. Bootstrap project context (`CLAUDE.md`, `README.md`, `git status`, `git log`).
@@ -57,7 +59,7 @@ The CEO will:
 
 ## Autonomy
 
-`autonomy: full` (also: `autonomous`, `fix it yourself`, `just go`) means the CEO operates without checkpoint pauses. It still stops to ask the user when:
+`autonomy: full` (also: `autonomous`, `fully autonomous`, `fix it yourself`, `just go`) means the CEO operates without checkpoint pauses. It still stops to ask the user when:
 
 - A production-data-impacting decision arises (destructive migrations, irreversible deletes).
 - The user story is genuinely ambiguous on intent (not just on implementation detail).
@@ -88,6 +90,8 @@ software-team-plugin/                       # marketplace repo
 ```
 
 ## Playwright MCP
+
+**Requires**: a host harness with the Playwright MCP server installed. Without it, frontend/qa/reviewer fall back to code-only verification with the caveat in their handoff messages.
 
 `frontend`, `qa`, and `reviewer` are expected to use the Playwright MCP server (typically prefixed `mcp__playwright__*`) for browser-level verification. Standard recipe in each agent's playbook:
 

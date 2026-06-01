@@ -1,5 +1,5 @@
 ---
-name: software-team-up
+name: team-up
 description: Bootstrap or resume a modern-software-company agent team. Spawns six teammates (architect, platform, frontend, backend, qa, reviewer) against the persisted team config; the orchestrator becomes the CEO. Optionally seeds a kickoff task pipeline for a user story or feature so the team can ship it autonomously. Use when the user wants to "start the team", "spin up the dev team", "team up on X", "build a feature with the team", or "resume the software team".
 metadata:
   author: software-team

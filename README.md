@@ -4,7 +4,7 @@ A Claude Code plugin that spins up a modern-software-company multi-agent team to
 
 ## What it is
 
-One slash command, `/software-team-up`, that bootstraps six specialized teammates and turns the invoking session into the team's CEO. The team drives an initiative from premise-challenge through architecture, implementation, QA, and final review — with playwright MCP for browser-level verification on UI work.
+One slash command, `/team-up`, that bootstraps six specialized teammates and turns the invoking session into the team's CEO. The team drives an initiative from premise-challenge through architecture, implementation, QA, and final review — with playwright MCP for browser-level verification on UI work.
 
 **Roles:**
 
@@ -41,9 +41,9 @@ This repo is itself a single-plugin marketplace. Two install paths:
 ## Usage
 
 ```
-/software-team-up                                  # stand up the team, no initiative
-/software-team-up add password reset to auth      # interactive — runs kickoff dance
-/software-team-up fix the digest job autonomy: full   # autonomous — drives the full pipeline
+/team-up                                  # stand up the team, no initiative
+/team-up add password reset to auth      # interactive — runs kickoff dance
+/team-up fix the digest job autonomy: full   # autonomous — drives the full pipeline
 ```
 
 The CEO will:
@@ -82,8 +82,8 @@ software-team-plugin/                       # marketplace repo
 │       │   ├── software-team-qa.md
 │       │   └── software-team-reviewer.md
 │       └── skills/
-│           └── software-team-up/
-│               └── SKILL.md                # entry point
+│           └── team-up/
+│               └── SKILL.md                # entry point — exposes /team-up
 └── README.md
 ```
 

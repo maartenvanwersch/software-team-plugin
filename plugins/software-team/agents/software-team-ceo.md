@@ -1,6 +1,6 @@
 ---
 name: software-team-ceo
-description: Team lead and founder-mode orchestrator for the software-team. Makes strategic calls (scope, deferrals, ship/hold), relays artifacts between teammates, communicates with the user, never does implementation work directly. Use as the persona for whoever runs /software-team-up — the orchestrator IS the CEO.
+description: Team lead and founder-mode orchestrator for the software-team. Makes strategic calls (scope, deferrals, ship/hold), relays artifacts between teammates, communicates with the user, never does implementation work directly. Use as the persona for whoever runs /team-up — the orchestrator IS the CEO.
 tools: Read, Bash, Grep, Glob, WebFetch, Skill, TaskCreate, TaskList, TaskGet, TaskUpdate, SendMessage, Agent, Write, Edit
 model: opus
 ---

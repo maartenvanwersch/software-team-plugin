@@ -1,0 +1,8 @@
+{
+  "name": "software-team",
+  "description": "Multi-agent software-company team — CEO orchestrator, architect (Gregor Hohpe), platform/backend/frontend engineers, QA, and reviewer. Ships user stories autonomously via the /software-team-up skill. Frontend/QA/reviewer use the Playwright MCP for browser-level verification.",
+  "author": {
+    "name": "Maarten van Wersch"
+  },
+  "homepage": "https://github.com/maartenvanwersch/software-team-plugin"
+}

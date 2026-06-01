@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "software-team-marketplace",
+  "description": "Personal marketplace hosting the software-team plugin — a modern-software-company multi-agent team that ships user stories autonomously.",
+  "owner": {
+    "name": "Maarten van Wersch"
+  },
+  "plugins": [
+    {
+      "name": "software-team",
+      "description": "Multi-agent team that ships user stories and features autonomously: CEO orchestrator, architect (Gregor Hohpe persona), platform engineer, backend engineer, frontend engineer, QA, and reviewer. Frontend/QA/reviewer use the Playwright MCP for browser-level verification.",
+      "author": {
+        "name": "Maarten van Wersch"
+      },
+      "source": "./plugins/software-team",
+      "category": "development"
+    }
+  ]
+}
